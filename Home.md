@@ -271,12 +271,14 @@ The file sachsudia.url.html contains all pages to be downloaded and parsed for t
 
 Now you don't want to download all 236 files at once because the remote server might not be able to handle it.  So the best thing is to download a few files, wait for a bit, and continue.  To do that, we'll use this for loop:
 
-`#!/bin/bash`
-`exec 4<sachsudia.tail10.x	        # opening  file via descriptor`
-`while read LINE <&4; do`
-    `printf "%s\n" "$LINE"  		# just to watch that command is proper`
-    `$LINE                		# execute command`
-`done`
+    #!/bin/bash
+    exec 4<sachsudia.url.html	        # opening  file via descriptor
+    while read LINE <&4; do
+        printf "%s\n" "$LINE" 		# just to watch that command is proper
+        $LINE
+        sleep $[ ( $RANDOM % 10 )  + 1 ]s       		# execute command
+    done
+
 
 while read i; do echo $i; sleep 2; done < sachsudia.url.html
 

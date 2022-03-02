@@ -271,6 +271,8 @@ The file sachsudia.url.html contains all pages to be downloaded and parsed for t
 
 Now you don't want to download all 236 files at once because the remote server might not be able to handle it.  So the best thing is to download a few files, wait for a bit, and continue.  To do that, we'll use this for loop:
 
+while read i; do echo $i; sleep 2; done < sachsudia.url.html
+
 
 
 

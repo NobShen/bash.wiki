@@ -22,7 +22,7 @@ You want to pick out the locations of the pdf files.  So pick them out from the 
   `
 `cat tusach.tmp |sed 's|itemprop="url"|\nitemprop="url" href|g'| sed 's|style|\nstyle|g' | grep itemprop |grep 'href href' | sed 's|href="|\nhttps://tusachtiengviet.com|g' | grep https>sachsudia.tmp`
 
-The file sachsudia.tmp should contain all 236 links to the pdf files.
+The file sachsudia.tmp should contain all 263 links to the pdf files.
 
 * `* https://tusachtiengviet.com/p107a1038/2/su-viet-doc-vai-quyen" `
 * `* https://tusachtiengviet.com/p107a1039/2/than-nguoi-va-dat-viet" `
@@ -272,147 +272,43 @@ The file sachsudia.url.html contains all pages to be downloaded and parsed for t
 Now you don't want to download all 236 files at once because the remote server might not be able to handle it.  So the best thing is to download a few files, wait for a bit, and continue.  To do that, we'll use this for loop:
 
     #!/bin/bash
-    exec 4<sachsudia.url.html	        # opening  file via descriptor
+    exec 4<sachsudia.url.html	             # opening  file via descriptor
     while read LINE <&4; do
-        printf "%s\n" "$LINE" 		# just to watch that command is proper
-        $LINE
-        sleep $[ ( $RANDOM % 10 )  + 1 ]s       		# execute command
+        curl --silent $LINE >>html2pdf.tmp
+        sleep 2                              # execute command
     done
 
 
-while read i; do echo $i; sleep 2; done < sachsudia.url.html
+A more sophisticated solution is to pipe out sachsudia.url.html to a function named getPDF().  The custom function getPDF() is as follow:
 
+    #!/bin/bash -x
 
+    # a list of web pages containing the pdf url's is stored in sachsudia.url.html
+    # getPDF() will download these pages and store them in html2pdf.tmp
+    # when all pages are downloaded and stored in html2pdf.tmp, we extract the pdf url's outside the while loop
+    # then xtractItem() extracts <link> and <title> from these files
+    getPDF() {
+	while read LINE; do
+		curl --silent "$LINE" >>html2pdf.tmp
+		sleep 2
+	done < <(cat "$@")
+	cat html2pdf.tmp |sed 's|http|\nhttp|g' | sed 's|.pdf|.pdf\n|g' |grep pdf
+    }
 
+    getPDF
 
-After you've downloaded all the 27 pages, you can extract the locations of the pdf files with this command:
+And you pipe the file to the getPDF() function as follow:
 
- `sed 's|.pdf|.pdf\n|g' sachsudia.all.html | grep pdf | sed 's|https|\nhttps|g' | grep https | grep pdf`
+`cat sachsudia.url.html | ./getPDF`
 
 btw, the wordle today is NASTY.  grep -o -w '\w\{5,5\}' words.txt | sort | uniq |grep 'n...y' |grep -v '[driveougmph]'|sort | uniq
-
-cat 2.tmp|sed 's|https|\nhttps|g' | sed 's|.pdf|.pdf\n|g' |grep pdf >>9.tmp
-
-curl --silent https://tusachtiengviet.com/p107a1127/2/viet-dien-u-linh-tap |sed 's|https|\nhttps|g' | sed 's|.pdf|.pdf\n|g' |grep pdf >>9.tmp
 
 Here is a list of url's for the pdf files after you've extracted them from the html file.
 
 * https://tusachtiengviet.com/images/file/73RYtsUW1ggQAAoD/mot-con-gio-bui.pdf
 * https://tusachtiengviet.com/images/file/Iqrzas3m2QgQAFcK/lich-su-ngan-nguoi-viet.pdf
 * https://tusachtiengviet.com/images/file/FN2xL-_H2QgQAJd9/einstein-doi-song-va-tu-tuong.pdf
-* https://tusachtiengviet.com/images/file/3qg5b2lq2AgQANQx/nhung-chang-duong-gian-kho.pdf
-* https://tusachtiengviet.com/images/file/9WNBip-h2QgQAOZZ/qua-con-bao-du.pdf
-* https://tusachtiengviet.com/images/file/cWH3SFab2QgQABUi/dien-bien-phu-1954-ban-me-thuot-1975.pdf
-* https://tusachtiengviet.com/images/file/9GPZ6lab2QgQABR3/tuong-niem-40-nam-tet-mau-than.pdf
-* https://tusachtiengviet.com/images/file/tpEFgRWV2QgQAJgD/giam-muc-le-huu-tu-phat-diem.pdf
-* https://tusachtiengviet.com/images/file/bph9HZ-O2QgQAD0M/3-ngay-cuoi-cung.pdf
-* https://tusachtiengviet.com/images/file/jfYRY0122QgQAAgA/viet-dien-u-linh-tap-.pdf
-* https://tusachtiengviet.com/images/file/ssNWbUx22QgQAEUv/nam-hai-di-nhan.pdf
-* https://tusachtiengviet.com/images/file/VBzXMjxg2QgQALo2/cong-du-tiep-ky.pdf
-* https://tusachtiengviet.com/images/file/sQ-Zg_pO2QgQANY4/quoc-su-di-bien.pdf
-* https://tusachtiengviet.com/images/file/rELoILIN2QgQALtH/dong-duong-1945-1973.pdf
-* https://tusachtiengviet.com/images/file/9dlZzbIN2QgQAGpF/hitler-nguoi-phat-dong-the-chien-thu-hai.pdf
-* https://tusachtiengviet.com/images/file/q8FpiaKg2AgQAFMk/than-nguoi-va-dat-viet.pdf
-* https://tusachtiengviet.com/images/file/bxk94_wo1ggQAMI0/su-viet-doc-vai-quyen.pdf
-* https://tusachtiengviet.com/images/file/wOnWAihJ2AgQAGwP/quan-luc-viet-nam-chong-tay-xam.pdf
-* https://tusachtiengviet.com/images/file/CRzScUQI2AgQACxl/nguoiviettaidongau1.pdf
-* https://www.tusachtiengviet.com/images/file/AEuyblUC2AgQAJgZ/loi-khai-doan-van-toai-220p.pdf
-* https://www.tusachtiengviet.com/images/file/6Cc8n1QC2AgQANVW/viet-su-yeu-linh.pdf
-* https://www.tusachtiengviet.com/images/file/xfcBSlMC2AgQAMV_/con-rong-viet-nam-bao-dai-2.pdf
-* https://tusachtiengviet.com/images/file/t9Ak1DQT2AgQALhL/nhat-ky-do-tho.pdf
-* https://tusachtiengviet.com/images/file/OntBJ9GQ1wgQAGBD/lich-su-ngu-hanh-son.pdf
-* https://tusachtiengviet.com/images/file/G1CJi8Fr1wgQAK5a/quan-luc-vn-chong-bac-xam-va-nam-tien.pdf
-* https://tusachtiengviet.com/images/file/U3JvHD9q1wgQANUo/nam-hoa-kinh.pdf
-* https://tusachtiengviet.com/images/file/TOJUiDNG1wgQAJRg/nam-bac-tranh-hung.pdf
-* https://tusachtiengviet.com/images/file/73RYtsUW1ggQAAoD/mot-con-gio-bui.pdf
-* https://tusachtiengviet.com/images/file/Iqrzas3m2QgQAFcK/lich-su-ngan-nguoi-viet.pdf
-* https://tusachtiengviet.com/images/file/FN2xL-_H2QgQAJd9/einstein-doi-song-va-tu-tuong.pdf
-* https://tusachtiengviet.com/images/file/3qg5b2lq2AgQANQx/nhung-chang-duong-gian-kho.pdf
-* https://tusachtiengviet.com/images/file/9WNBip-h2QgQAOZZ/qua-con-bao-du.pdf
-* https://tusachtiengviet.com/images/file/cWH3SFab2QgQABUi/dien-bien-phu-1954-ban-me-thuot-1975.pdf
-* https://tusachtiengviet.com/images/file/9GPZ6lab2QgQABR3/tuong-niem-40-nam-tet-mau-than.pdf
-* https://tusachtiengviet.com/images/file/tpEFgRWV2QgQAJgD/giam-muc-le-huu-tu-phat-diem.pdf
-* https://tusachtiengviet.com/images/file/bph9HZ-O2QgQAD0M/3-ngay-cuoi-cung.pdf
-* https://tusachtiengviet.com/images/file/jfYRY0122QgQAAgA/viet-dien-u-linh-tap-.pdf
-* https://tusachtiengviet.com/images/file/ssNWbUx22QgQAEUv/nam-hai-di-nhan.pdf
-* https://tusachtiengviet.com/images/file/VBzXMjxg2QgQALo2/cong-du-tiep-ky.pdf
-* https://tusachtiengviet.com/images/file/sQ-Zg_pO2QgQANY4/quoc-su-di-bien.pdf
-* https://tusachtiengviet.com/images/file/rELoILIN2QgQALtH/dong-duong-1945-1973.pdf
-* https://tusachtiengviet.com/images/file/9dlZzbIN2QgQAGpF/hitler-nguoi-phat-dong-the-chien-thu-hai.pdf
-* https://tusachtiengviet.com/images/file/q8FpiaKg2AgQAFMk/than-nguoi-va-dat-viet.pdf
-* https://tusachtiengviet.com/images/file/bxk94_wo1ggQAMI0/su-viet-doc-vai-quyen.pdf
-* https://tusachtiengviet.com/images/file/wOnWAihJ2AgQAGwP/quan-luc-viet-nam-chong-tay-xam.pdf
-* https://tusachtiengviet.com/images/file/CRzScUQI2AgQACxl/nguoiviettaidongau1.pdf
-* https://www.tusachtiengviet.com/images/file/AEuyblUC2AgQAJgZ/loi-khai-doan-van-toai-220p.pdf
-* https://www.tusachtiengviet.com/images/file/6Cc8n1QC2AgQANVW/viet-su-yeu-linh.pdf
-* https://www.tusachtiengviet.com/images/file/xfcBSlMC2AgQAMV_/con-rong-viet-nam-bao-dai-2.pdf
-* https://tusachtiengviet.com/images/file/t9Ak1DQT2AgQALhL/nhat-ky-do-tho.pdf
-* https://tusachtiengviet.com/images/file/OntBJ9GQ1wgQAGBD/lich-su-ngu-hanh-son.pdf
-* https://tusachtiengviet.com/images/file/G1CJi8Fr1wgQAK5a/quan-luc-vn-chong-bac-xam-va-nam-tien.pdf
-* https://tusachtiengviet.com/images/file/U3JvHD9q1wgQANUo/nam-hoa-kinh.pdf
-* https://tusachtiengviet.com/images/file/TOJUiDNG1wgQAJRg/nam-bac-tranh-hung.pdf
-* https://tusachtiengviet.com/images/file/tNNHnCBB1wgQALJg/ly-thuong-kiet-quyen-2.pdf
-* https://tusachtiengviet.com/images/file/0dh_e7E81wgQAKEv/ly-thuong-kiet-quyen-1.pdf
-* https://tusachtiengviet.com/images/file/UHpaIzs21wgQADo7/trung-quoc-su-luoc.pdf
-* https://tusachtiengviet.com/images/file/3Pdmt9wl1wgQAC4p/nhat-ban-su-luoc-quyen-2.pdf
-* https://tusachtiengviet.com/images/file/5HUH684i1wgQAAR9/nhat-ban-su-luoc-quyen-1.pdf
-* https://tusachtiengviet.com/images/file/Y9EVDg751ggQAGc-/nhung-tran-danh-chien-xa.pdf
-* https://tusachtiengviet.com/images/file/kol_0sHc1ggQAJUT/angkor.pdf
-* https://tusachtiengviet.com/images/file/HJxrv76l1ggQAFpx/dia-ly-bien-dong-voi-hoang-sa-va-truong-sa.pdf
-* https://tusachtiengviet.com/images/file/NVus_mNr1ggQAN1K/lu-o-c-su-pha-t-giao-a-n-do-.pdf
-* https://tusachtiengviet.com/images/file/2goFm2Jr1ggQAGQj/phat-giao-viet-nam.pdf
-* https://tusachtiengviet.com/images/file/03DoU8Fm1ggQABRG/nhung-nam-mat-trang-2.pdf
-* https://tusachtiengviet.com/images/file/6EpowsBm1ggQABZe/nhung-nam-mat-trang-1.pdf
-* https://tusachtiengviet.com/images/file/gfAqRxlY1ggQAP9T/hong-duc-ban-do.pdf
-* https://tusachtiengviet.com/images/file/ktM5hphD1ggQADF-/duc-co-quan-.pdf
-* https://tusachtiengviet.com/images/file/HsgCiNBB1ggQAJsz/nam-phuong-phat-tich.pdf
-* https://tusachtiengviet.com/images/file/y5hEqCgv1ggQAFEd/cuoctrietthoaicaonguyen-small-.pdf
-* https://tusachtiengviet.com/images/file/ccONCzAv1ggQAHAY/tran-ha-lao-1971-small-.pdf
-* https://tusachtiengviet.com/images/file/VlIqpzEq1ggQAFEX/viet-nam-mot-troi-tam-su-small-.pdf
-* https://tusachtiengviet.com/images/file/w2pHUf4o1ggQAOwy/nhung-nguoi-tu-cuoi-cung-small-.pdf
-* https://tusachtiengviet.com/images/file/J8l7CJsi1ggQAFdj/ai-nam-quan.pdf
-* https://tusachtiengviet.com/images/file/DJAcPO8Y1ggQAFl3/cuoc-doi-tranh-dau-cua-gandhi.pdf
-* https://tusachtiengviet.com/images/file/ahwY_2oY1ggQAIQ5/neo-ve-cua-y.pdf
-* https://tusachtiengviet.com/images/file/gzotzS0C1ggQAH0t/viet-nam-giao-su-quyen-2.pdf
-* https://tusachtiengviet.com/images/file/W8BwTkH-1QgQAF5A/viet-nam-giao-su-q-1-phan-phat-huon-.pdf
-* https://tusachtiengviet.com/images/file/pjEkLYPn1QgQACkn/cong-than-luc.pdf
-* https://tusachtiengviet.com/images/file/JEX_NTLi1QgQABJT/hoi-kin-nguyen-an-ninh.pdf
-* https://tusachtiengviet.com/images/file/SZ-vty_i1QgQAJBV/viet-nam-thoi-phap-do-ho.pdf
-* https://tusachtiengviet.com/images/file/3qv_TUPa1QgQAEcv/dong-duong-ngay-xua-va-ngay-nay.pdf
-* https://tusachtiengviet.com/images/file/zAKtiJrY1QgQAAcx/chi-si-nguyen-quang-dieu.pdf
-* https://tusachtiengviet.com/images/file/Qd1rgPDX1QgQAENU/tran-quy-cap.pdf
-* https://tusachtiengviet.com/images/file/pk75cmzW1QgQAMV3/tuan-chang-trai-nuoc-viet-quyen-2.pdf
-* https://tusachtiengviet.com/images/file/ctcv53bV1QgQAFZb/tuan-chang-trai-nuoc-viet-quyen-1.pdf
-* https://tusachtiengviet.com/images/file/BuCu3EnP1QgQACZ5/vuong-an-thach.pdf
-* https://tusachtiengviet.com/images/file/gcc_Q7XJ1QgQAHFa/chan-lap-phong-tho-ky.pdf
-* https://tusachtiengviet.com/images/file/4dT_M5TF1QgQAF8E/nha-cach-mang-nguyen-an-ninh.pdf
-* https://tusachtiengviet.com/images/file/ASt4fsCw1QgQALJp/ky-niem-100-nam-nam-sinh-phan-boi-chau.pdf
-* https://tusachtiengviet.com/images/file/QAOREAix1QgQALhW/phan-boi-chau-nien-bieu.pdf
-* https://tusachtiengviet.com/images/file/3jOkPVuu1QgQACUz/nguon-goc-dan-toc-viet-nam.pdf
-* https://www.tusachtiengviet.com/images/file/ZL5cnFmu1QgQANZE/ben-giong-lich-su.pdf
-* https://tusachtiengviet.com/images/file/_Njeh_ai1QgQAKMR/tap-san-su-dia-19-20.pdf
-* https://tusachtiengviet.com/images/file/ZEGz08bn1QgQAEA6/viet-nam-quoc-dan-dang.pdf
-* https://tusachtiengviet.com/images/file/G9QSqwJ71QgQABNx/su-lieu-viet-nam.pdf
-* https://tusachtiengviet.com/images/file/exjHnnFf1QgQAFAL/van-lang-di-su.pdf
-* https://tusachtiengviet.com/images/file/TQMFym9f1QgQAOI9/viet-nam-gam-voc.pdf
-* https://tusachtiengviet.com/images/file/8Iu43m5f1QgQAFxh/hung-khi-tay-son.pdf
-* https://tusachtiengviet.com/images/file/ibIFlW1f1QgQADlb/lich-su-noi-chien-o-viet-nam.pdf
-* https://tusachtiengviet.com/images/file/kQ1ENmxf1QgQAMMQ/gia-dinh-xua-va-nay.pdf
-* https://tusachtiengviet.com/images/file/SPD2uohR1QgQAAI6/dai-nam-nhat-thong-chi-kinh-su.pdf
-* https://tusachtiengviet.com/images/file/6etOWMo61QgQAJ5i/viet-nam-phap-thuoc-su.pdf
-* https://tusachtiengviet.com/images/file/7HQC2sg61QgQAIYh/viet-su-xu-dang-trong.pdf
-* https://tusachtiengviet.com/images/file/Pj4ry8c61QgQAAwL/dan-toc-cham-luoc-su.pdf
-* https://tusachtiengviet.com/images/file/AOKbWcYv1QgQAJw0/cu-tran-cao-van.pdf
-* https://tusachtiengviet.com/images/file/F763NxIv1QgQALEx/thuyet-mac.pdf
-* https://tusachtiengviet.com/images/file/NMbSjvYn1QgQAGFr/doi-tai-hoa.pdf
-* https://tusachtiengviet.com/images/file/cND1se4m1QgQAA4F/truong-vinh-ky.pdf
-* https://tusachtiengviet.com/images/file/L7reNe8K1QgQAEco/dai-nam-nhat-thong-chi-tinh-thanh-hoa-tap-ha.pdf
-* https://tusachtiengviet.com/images/file/T9R3x-0K1QgQAKhy/dai-nam-nhat-thong-chi-tinh-thanh-hoa-tap-thuong.pdf
-* https://tusachtiengviet.com/images/file/lfukJmUF1QgQAJhs/vua-le-chieu-thong.pdf
-* https://tusachtiengviet.com/images/file/ISJccs0D1QgQAMBV/tinh-do-vuong.pdf
-* https://tusachtiengviet.com/images/file/OfoZ5nUB1QgQAORu/bang-quan-cong.pdf
-* https://tusachtiengviet.com/images/file/WKcleZL_1AgQAHkR/le-hoan.pdf
-* https://tusachtiengviet.com/images/file/AAGzJDvy1AgQAG1j/luoc-khao-ve-khoa-cu-viet-nam.pdf
+
 
 
 

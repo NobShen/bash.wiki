@@ -33,9 +33,9 @@ The file _sachsudia.tmp_ should contain all 263 links to the pdf files.  You can
 * https://tusachtiengviet.com/p107a1039/2/than-nguoi-va-dat-viet"
 * https://tusachtiengviet.com/p107a1093/2/hitler-nguoi-phat-dong-the-chien-thu-hai"
 
-Remove the " at the end of each line and prepend each line with curl for downloading, as follow:
+Remove the " at the end of each line, as follow:
 
-`sed 's|"||g' sachsudia.tmp | sed 's|^|curl --silent |g' >sachsudia.url.html`
+`sed 's|"||g' sachsudia.tmp >sachsudia.url.html`
 
 Now we have a list of url's which contain the url's for the pdf files.
 

@@ -87,7 +87,6 @@ Create a new function named downloadPDF to download these files as follow:
     #!/bin/bash -x
     
     # a list of web pages containing the pdf url's is stored in sachsudia.url.html
-    # downloadPDF() will download these pages and store them in html2pdf.tmp
     downloadPDF() {
 	while read LINE; do
 		curl -O "$LINE"

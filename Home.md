@@ -88,7 +88,6 @@ Create a new function named downloadPDF to download these files as follow:
     
     # a list of web pages containing the pdf url's is stored in sachsudia.url.html
     # downloadPDF() will download these pages and store them in html2pdf.tmp
-    # when all pages are downloaded and stored in html2pdf.tmp, we extract the pdf url's outside the while loop
     downloadPDF() {
 	while read LINE; do
 		curl -O "$LINE"
@@ -100,6 +99,6 @@ Create a new function named downloadPDF to download these files as follow:
 
 And you can download each of them using curl command as follow:
 
-`cat sachsudia.pdf.url | ./downloadPDF.`
+`cat sachsudia.pdf.url | ./downloadPDF`
 
 Enjoy!

@@ -291,6 +291,9 @@ After you've downloaded all the 27 pages, you can extract the locations of the p
 
 btw, the wordle today is NASTY.  grep -o -w '\w\{5,5\}' words.txt | sort | uniq |grep 'n...y' |grep -v '[driveougmph]'|sort | uniq
 
+cat 2.tmp|sed 's|https|\nhttps|g' | sed 's|.pdf|.pdf\n|g' |grep pdf >>9.tmp
+
+curl --silent https://tusachtiengviet.com/p107a1127/2/viet-dien-u-linh-tap |sed 's|https|\nhttps|g' | sed 's|.pdf|.pdf\n|g' |grep pdf >>9.tmp
 
 uppose you want to keep a copy of these books for your own library, you'll want to download them to your computer.Assume you have a file such as sachsudia.tail10.x which contains the following 3 lines:
 curl --silent https://tusachtiengviet.com/p107a998/2/quan-luc-viet-nam-chong-tay-xam >>sachsudia.tail10.html

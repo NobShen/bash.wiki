@@ -1,5 +1,8 @@
 # Mirror tusachtiengviet.com
 The website tusachtiengviet.com contains lots of books in pdf form for free download.  Say you want to bring some of these books with you to read, but you know Internet access is very expensive on a cruise, so you want to download them to your computer prior to your trip.  Here's how you can do that.
+
+But first, let's get a quick look at the structure of the website:
+
 * First, tusachtiengviet keeps the files well organized in categories which is very helpful because you may be interested in some subject more than others.  So first decide which category to download the files.
 * Second, in each category, there are several books, listed in alphabetical order, and you can only see 10 at a time.  So you may have to browse through several pages to find the books you want to download.
 
@@ -14,9 +17,11 @@ On this page (page 27) you'll see 2 books displayed for downloading:
 * `https://tusachtiengviet.com/p107a176/27/tu-yen-bai`
 * `https://tusachtiengviet.com/p107a206/27/tran-hung-dao` 
 
-Once you click on the url of the book you want to download, you're asked to click here to download.  This 'click here' button contains the actual link to the pdf file.
+Once you click on the url of the book you want to download, you're asked to 'click here' to download.  This 'click here' button contains the actual link to the pdf file.
 
-This category contains 236 books.  If you're like me, you don't want to click several time to download 1 pdf file.  So I wrote this short program:
+This category contains 236 books so you'll need quite a lot of time and 'clicks' to download them all.  But with a bit of programming, you can download them all with a few lines of code.
+
+Here is a short program I wrote for this purpose:
 
 Download all 27 pages (html) into 1 file.  I named this file _sachsudia.all.html_
 Then pick out the link to each page which contains the link to the pdf file.  You can do that by a short command: 

@@ -81,8 +81,25 @@ Here is a list of url's for the pdf files after you've extracted them from the h
 * https://tusachtiengviet.com/images/file/Iqrzas3m2QgQAFcK/lich-su-ngan-nguoi-viet.pdf
 * https://tusachtiengviet.com/images/file/FN2xL-_H2QgQAJd9/einstein-doi-song-va-tu-tuong.pdf
 
+Save the output above in a file named sachsudia.pdf.url.
+Create a new function named downloadPDF to download these files as follow:
+
+    #!/bin/bash -x
+    
+    # a list of web pages containing the pdf url's is stored in sachsudia.url.html
+    # downloadPDF() will download these pages and store them in html2pdf.tmp
+    # when all pages are downloaded and stored in html2pdf.tmp, we extract the pdf url's outside the while loop
+    downloadPDF() {
+	while read LINE; do
+		curl -O "$LINE"
+		sleep 2
+	done < <(cat "$@")
+    }
+    
+    downloadPDF
+
 And you can download each of them using curl command as follow:
 
-curl -O https://tusachtiengviet.com/images/file/73RYtsUW1ggQAAoD/mot-con-gio-bui.pdf
+`cat sachsudia.pdf.url | ./downloadPDF.`
 
 Enjoy!

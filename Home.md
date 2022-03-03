@@ -24,10 +24,10 @@ Then pick out the link to each page which contains the link to the pdf file.  Yo
 `for i in {1..27}; do curl --silent https://tusachtiengviet.com/p107/$i/sach-su-dia >>tusach.tmp; done`
 
 You want to pick out the locations of the pdf files.  So pick them out from the file above as follow:
-  `
+
 `cat tusach.tmp |sed 's|itemprop="url"|\nitemprop="url" href|g'| sed 's|style|\nstyle|g' | grep itemprop |grep 'href href' | sed 's|href="|\nhttps://tusachtiengviet.com|g' | grep https>sachsudia.tmp`
 
-The file sachsudia.tmp should contain all 263 links to the pdf files.  You can find them here.
+The file _sachsudia.tmp_ should contain all 263 links to the pdf files.  You can find them here.
 
 * https://tusachtiengviet.com/p107a1038/2/su-viet-doc-vai-quyen"
 * https://tusachtiengviet.com/p107a1039/2/than-nguoi-va-dat-viet"
@@ -81,25 +81,8 @@ Here is a list of url's for the pdf files after you've extracted them from the h
 * https://tusachtiengviet.com/images/file/Iqrzas3m2QgQAFcK/lich-su-ngan-nguoi-viet.pdf
 * https://tusachtiengviet.com/images/file/FN2xL-_H2QgQAJd9/einstein-doi-song-va-tu-tuong.pdf
 
+And you can download each of them using curl command as follow:
 
+curl -O https://tusachtiengviet.com/images/file/73RYtsUW1ggQAAoD/mot-con-gio-bui.pdf
 
-
-uppose you want to keep a copy of these books for your own library, you'll want to download them to your computer.Assume you have a file such as sachsudia.tail10.x which contains the following 3 lines:
-curl --silent https://tusachtiengviet.com/p107a998/2/quan-luc-viet-nam-chong-tay-xam >>sachsudia.tail10.html
-curl --silent https://tusachtiengviet.com/p107a537/mot-con-gio-bui >>sachsudia.tail10.html
-curl --silent https://tusachtiengviet.com/p107a1186/lich-su-ngan-nguoi-viet >>sachsudia.tail10.html
-And you want to execute these commands with a random pause to reduce the load on the server.  You can either insert a 'sleep' command after each line, like so:
-curl --silent https://tusachtiengviet.com/p107a998/2/quan-luc-viet-nam-chong-tay-xam >>sachsudia.tail10.html
-sleep 5
-curl --silent https://tusachtiengviet.com/p107a537/mot-con-gio-bui >>sachsudia.tail10.html
-sleep 5
-curl --silent https://tusachtiengviet.com/p107a1186/lich-su-ngan-nguoi-viet >>sachsudia.tail10.html
-Or you can write a small bash file to read each line in, and 'sleep' after each line, like so:
-exec 4<sachsudia.tail10.x           # opening  file via descriptor
-while read LINE <&4; do
-    printf "%s\n" "$LINE"           # just to watch that command is proper
-    $LINE                           # execute command
-done
-
-#so you parse the file and pick out the links to the pdf files
-sed 's|.pdf|.pdf\n|g' sachsudia.tail10.html | grep pdf | sed 's|https|\nhttps|g' | grep https | grep pdf
+Enjoy!

@@ -21,30 +21,23 @@ Once you click on the url of the book you want to download, you're asked to 'cli
 
 This category contains 236 books so you'll need quite a lot of time and 'clicks' to download them all.  But with a bit of programming, you can download them all with a few lines of code.
 
-Here is a short program I wrote for this purpose:
-
-Download all 27 pages (html) into 1 file.  I named this file _sachsudia.all.html_
-Then pick out the link to each page which contains the link to the pdf file.  You can do that by a short command: 
+To download the pdf files in the historical category which has 27 pages in total, you'll need to download the pages and parse for the link to each book.  Here is a script to download all the 27 pages and store them in a file called _tusach.tmp_.
 
 `for i in {1..27}; do curl --silent https://tusachtiengviet.com/p107/$i/sach-su-dia >>tusach.tmp; done`
 
 You want to pick out the locations of the pdf files.  So pick them out from the file above as follow:
 
-`cat tusach.tmp |sed 's|itemprop="url"|\nitemprop="url" href|g'| sed 's|style|\nstyle|g' | grep itemprop |grep 'href href' | sed 's|href="|\nhttps://tusachtiengviet.com|g' | grep https>sachsudia.tmp`
+`cat tusach.tmp |sed 's|itemprop="url"|\nitemprop="url" href|g'| sed 's|style|\nstyle|g' | grep itemprop |grep 'href href' | sed 's|href="|\nhttps://tusachtiengviet.com|g' | grep https |sed 's|"||g' >sachsudia.url.html`
 
-The file _sachsudia.tmp_ should contain all 263 links to the pdf files.  You can find them here.
+The file _sachsudia.tmp_ should contain all 236 links to the pdf files.  You can find them here.
 
-* https://tusachtiengviet.com/p107a1038/2/su-viet-doc-vai-quyen"
-* https://tusachtiengviet.com/p107a1039/2/than-nguoi-va-dat-viet"
-* https://tusachtiengviet.com/p107a1093/2/hitler-nguoi-phat-dong-the-chien-thu-hai"
+* https://tusachtiengviet.com/p107a1038/2/su-viet-doc-vai-quyen
+* https://tusachtiengviet.com/p107a1039/2/than-nguoi-va-dat-viet
+* https://tusachtiengviet.com/p107a1093/2/hitler-nguoi-phat-dong-the-chien-thu-hai
 
-Remove the " at the end of each line, as follow:
+Now we have a list of url's which contain the url's for the pdf files.  These pages are the real ones we want to parse to get the pdf links.
 
-`sed 's|"||g' sachsudia.tmp >sachsudia.url.html`
-
-Now we have a list of url's which contain the url's for the pdf files.
-
-The file _sachsudia.url.html_ contains all pages to be downloaded and parsed for the url's of the pdf files.
+Two ways you can download these pages:
 
 Now you don't want to download all 236 files at once because the remote server might not be able to handle it.  So the best thing is to download a few files, wait for a bit, and continue.  To do that, we'll use this for loop:
 
@@ -87,6 +80,7 @@ Here is a list of url's for the pdf files after you've extracted them from the h
 * https://tusachtiengviet.com/images/file/FN2xL-_H2QgQAJd9/einstein-doi-song-va-tu-tuong.pdf
 
 Save the output above in a file named sachsudia.pdf.url.
+
 Create a new function named downloadPDF to download these files as follow:
 
     #!/bin/bash -x

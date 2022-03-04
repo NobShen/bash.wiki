@@ -99,4 +99,8 @@ And you can download each of them using curl command as follow:
 
 `cat sachsudia.pdf.url | ./downloadPDF`
 
+Now that you have all the code to download a set of pages, you can combine them all into 1 script as follow:
+
+`for i in {1..27}; do curl --silent https://tusachtiengviet.com/p107/$i/sach-su-dia >>tusach.tmp; done |sed 's|itemprop="url"|\nitemprop="url" href|g'| sed 's|style|\nstyle|g' | grep itemprop |grep 'href href' | sed 's|href="|\nhttps://tusachtiengviet.com|g' | grep https |sed 's|"||g' | ./getPDF | ./downloadPDF`
+
 Enjoy!

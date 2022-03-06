@@ -71,7 +71,7 @@ And you pipe the file to the getPDF() function as follow:
 
 `cat sachsudia.url.html | ./getPDF`
 
-btw, the wordle today is NASTY.  grep -o -w '\w\{5,5\}' words.txt | sort | uniq |grep 'n...y' |grep -v '[driveougmph]'|sort | uniq
+btw, the wordle today is NASTY.  grep -o -w '\w\{5,5\}' words.txt | sort | uniq |grep 'n[^o]..y' |grep -v '[driveougmph]'|sort | uniq
 
 Here is a list of url's for the pdf files after you've extracted them from the html file.
 
